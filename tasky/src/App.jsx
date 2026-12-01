@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 import { Container, Typography } from "@mui/material";
+import ProtectedRoutes from "./protectedRoutes";
 import LoginPage from "./pages/loginPage";
 import SignupPage from "./pages/signupPage";
 import TasksPage from "./pages/tasksPage";
@@ -31,14 +32,17 @@ const App = () => {
           </Container>
         {/* End App Header */}
 
-        <Routes>
+                <Routes>
           <Route path="/" element={< StartPage />} />
           <Route path="/login" element={< LoginPage />} />
           <Route path="/signup" element={< SignupPage />} />
-          <Route path="/tasks" element={< TasksPage />} />
           <Route path="/profile" element={< ProfilePage />} />
+          <Route element={<ProtectedRoutes />}>
+            <Route path="/tasks" element={< TasksPage />} />
+          </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
+
     </BrowserRouter>
   );
 };
